@@ -136,6 +136,146 @@
       .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
     }
     @media screen and (max-width:360px){.topbar .brand small{display:none}.topbar .brand strong{font-size:14px}.brand-mark{width:32px;height:32px}.menu-header{padding-left:17px;padding-right:17px}.menu-scroll{padding-left:18px;padding-right:18px}.menu-header .brand small{display:none}.menu-tools{grid-template-columns:1fr}}
+    /* One readable screen type scale, shared by desktop, tablet and phone. */
+    @media screen{
+      :root{--text-body:1.0625rem;--text-support:.9375rem;--text-label:.8125rem}
+      body{font-size:var(--text-body);line-height:1.75}
+      .hero-copy,.section-heading>div>p:not(.eyebrow){font-size:1.125rem;line-height:1.75}
+      .hero-copy{max-width:460px}.section-heading>div>p:not(.eyebrow){max-width:660px}
+      .eyebrow,.hero .eyebrow,.section-heading .eyebrow,.essential-card .eyebrow,
+      .menu-scroll>.eyebrow,.menu-escapes>.eyebrow{font-size:var(--text-label);letter-spacing:1.5px}
+      .button,.hero-actions .button,.nav-actions .button,.summary-actions .button,
+      .closing .button,.menu-tools .button,.icon-button{font-size:1rem;line-height:1.5;min-height:48px}
+      .nav-links a{font-size:var(--text-support);white-space:nowrap}
+      .brand strong,.topbar .brand strong,.menu-header .brand strong{font-size:1.125rem}
+      .brand small,.topbar .brand small,.menu-header .brand small{font-size:.6875rem;letter-spacing:1px}
+      .brand-mark,.intro-strip>.icon{flex-shrink:0}
+      .hero-meta{font-size:var(--text-support);flex-wrap:wrap;gap:12px 20px}
+      .hero-meta .icon{width:18px;height:18px;flex-shrink:0}
+      .postcard-caption{font-size:var(--text-label);flex-wrap:wrap;gap:8px}
+      .postcard-caption span{font-size:1rem}.little-ticket{font-size:.75rem}
+      .intro-strip strong{font-size:1rem;line-height:1.5}
+      .intro-strip small{font-size:var(--text-support);line-height:1.6;margin-top:4px}
+      .intro-strip>div{align-items:flex-start}.intro-strip .icon{flex-shrink:0;margin-top:3px}
+      .card-region,.card-badge{font-size:var(--text-label);letter-spacing:.7px}
+      .card-body h3{font-size:1.875rem}.card-subtitle{font-size:var(--text-body);line-height:1.65;min-height:3.3em}
+      .pill,.card-tags .pill{font-size:var(--text-label);padding:5px 10px;white-space:normal}
+      .trip-card{display:flex;flex-direction:column}.card-scene{flex-shrink:0}
+      .card-body{display:flex;flex-direction:column;flex:1}.card-price{margin-top:auto}
+      .card-price strong,.plan-cost b{font-size:1.875rem}
+      .card-price small,.plan-cost small{font-size:var(--text-support);line-height:1.6}
+      .round-link{width:46px;height:46px;flex-shrink:0}
+      .compare-note,.small,.text-link{font-size:var(--text-support);line-height:1.75}
+      .compare-note a{white-space:normal}
+      .time-note strong{font-size:1.125rem}
+      .time-note p,.time-note details,.time-note details p,.time-note summary{font-size:1rem;line-height:1.75}
+      .time-note summary{padding:8px 0}
+      .jump-nav a,.plan-cost a{font-size:var(--text-support);min-height:48px;display:inline-flex;align-items:center}
+      .plan-top p,.bus-night p,.day-events p,.practical p{font-size:var(--text-body);line-height:1.75}
+      .plan-top h3{font-size:clamp(2rem,3.5vw,2.5rem)}
+      .plan-cost{max-width:240px}.plan-top>div:first-child{min-width:0}
+      .route-label,.bus-night .night-tag,.day-heading small{font-size:var(--text-label);letter-spacing:1px}
+      .route-stop,.route-arrow{font-size:var(--text-support)}
+      .route-strip{gap:9px}.route-stop{max-width:100%;overflow-wrap:anywhere}
+      .bus-night{padding:18px}.day-card{padding:24px}
+      .day-heading h4,.practical h4{font-size:1.25rem;line-height:1.45}
+      .day-heading{gap:14px;margin-bottom:18px}.day-number{width:42px;height:42px;font-size:1.5rem}
+      .day-events li{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:15px 0}
+      .day-events time{font-size:var(--text-support);line-height:1.6;white-space:normal}
+      .day-sleep{font-size:var(--text-support);line-height:1.6;align-items:flex-start;margin-top:18px}
+      .day-sleep .icon{flex-shrink:0;margin-top:3px}
+      .return-note,.plan-footnote,.plan-extra{font-size:1rem;line-height:1.75;padding-top:16px;padding-bottom:16px}
+      .plan-extra summary{padding:8px 0}.practical a,.plan-inside>div:last-child>a{font-size:1rem}
+      .practical h4 .icon{flex-shrink:0}.practical-grid{gap:26px;margin-top:28px}
+      .practical p{margin-bottom:16px}.practical .link-list a{min-height:44px;display:inline-flex;align-items:center}
+      .budget-tabs button{font-size:var(--text-support);min-height:48px;padding:12px 8px}
+      .field label{font-size:var(--text-support);line-height:1.5;margin-bottom:8px}
+      .field{min-width:0}.field input,.field select,.budget-table .rate input{font-size:1rem;line-height:1.5;min-height:48px;min-width:0;max-width:100%}
+      .stepper{height:48px}.stepper button{width:48px;flex-shrink:0;font-size:1.375rem}
+      .quote-note{font-size:var(--text-support);line-height:1.7;padding:15px}
+      .budget-table th{font-size:var(--text-label);letter-spacing:.5px;line-height:1.5;padding-bottom:14px}
+      .budget-table th:nth-child(2){width:112px}.budget-table th:last-child{width:112px}
+      .budget-table td{padding-top:16px;padding-bottom:16px}
+      .budget-table label{font-size:1rem;line-height:1.5}
+      .budget-table small{font-size:var(--text-support);line-height:1.65;margin-top:6px}
+      .budget-table td:last-child{font-size:var(--text-body)}.rate{font-size:1rem}
+      .budget-table .rate input{padding:10px 8px}
+      .flight-option label{font-size:1rem;line-height:1.6;min-height:48px}
+      .flight-option small{font-size:var(--text-support);line-height:1.7}
+      .flight-option input,.pack-list input{width:20px;height:20px;flex-shrink:0}
+      .budget-reset{align-items:flex-start}.budget-reset p,.plain-button{font-size:var(--text-support);line-height:1.65}
+      .plain-button{min-height:44px;white-space:normal}.budget-reset p{max-width:340px}
+      .budget-summary{position:relative;top:auto}.summary-destination{font-size:1.875rem;line-height:1.3}
+      .summary-label,.summary-under,.summary-assumptions,.date-result{font-size:1rem;line-height:1.7}
+      .summary-line,.summary-line.group{font-size:var(--text-body);line-height:1.6}
+      .summary-line.group b{font-size:1.5rem;white-space:nowrap}.summary-line b{white-space:nowrap}
+      .bar-legend{font-size:var(--text-label);gap:10px 14px}
+      .summary-actions{flex-wrap:wrap}.summary-actions .button{flex:1 1 150px;padding:12px}
+      .budget-explainer{font-size:1rem;line-height:1.8}
+      .essential-card h3{font-size:1.75rem;line-height:1.3}
+      .pack-list label{font-size:var(--text-body);line-height:1.65;min-height:44px}
+      .packing-progress{font-size:var(--text-support)}
+      .advice-item b{font-size:1.125rem;line-height:1.5}.advice-item p{font-size:var(--text-body);line-height:1.8}
+      .advice-item{margin-top:18px;padding-top:18px}
+      .source-box summary{font-size:1rem;line-height:1.6}
+      .source-content p,.source-content li{font-size:1rem;line-height:1.8}.source-content code{font-size:var(--text-support)}
+      .closing p,.footer,.toast{font-size:var(--text-support);line-height:1.7}
+      .mobile-links strong{font-size:1.25rem}.mobile-links small{font-size:var(--text-support);line-height:1.5}
+      .mobile-links .menu-number{font-size:var(--text-label)}.mobile-links a{gap:12px;padding:16px 0}
+      .menu-escape-links a,.menu-appearance{font-size:var(--text-support)}
+      .menu-tools .button{padding:12px 8px}
+    }
+    @media screen and (max-width:1100px){
+      .topbar .brand small,.nav-actions>[data-download]{display:none}
+      .intro-strip{grid-template-columns:1fr 1fr;gap:22px}
+      .intro-strip>div:nth-child(2){border-right:0}.intro-strip>div:nth-child(3){padding-left:0}
+      .budget-layout{grid-template-columns:1fr}.budget-summary{max-width:none}
+    }
+    @media screen and (max-width:900px){
+      .compare-grid{grid-template-columns:1fr}.card-subtitle{min-height:0}.card-scene{height:220px}
+      .days-grid,.practical-grid{grid-template-columns:1fr}.practical:last-child{grid-column:auto}
+      .day-card{padding:22px}.practical{padding-top:20px;border-top:1px solid var(--line)}
+      .plan-top{align-items:flex-start;flex-wrap:wrap}.plan-cost{max-width:none;text-align:left}
+      .plan-cost a{display:flex}.plan-inside{padding:24px}
+      .source-content{columns:1}
+    }
+    @media screen and (max-width:600px){
+      .topbar .brand strong{font-size:1rem}.menu-header .brand strong{font-size:1rem}.menu-header .brand small{display:none}
+      .menu-header{gap:10px}.menu-appearance{align-items:flex-start;flex-direction:column}
+      .menu-tools{grid-template-columns:1fr}.menu-tools .button{justify-content:center}
+      .hero-copy{max-width:none}.hero-actions{gap:12px}.hero-actions .button{flex:1 1 170px}
+      .little-ticket{max-width:calc(100% + 6px);font-size:.75rem;letter-spacing:.5px}.little-ticket strong{font-size:1.125rem}
+      .intro-strip{gap:18px 10px}.intro-strip>div{padding:0 8px;gap:9px}
+      .intro-strip strong{font-size:var(--text-support)}.intro-strip small{font-size:var(--text-label)}
+      .intro-strip .icon{width:20px;height:20px}
+      .card-badge{max-width:calc(100% - 28px);font-size:var(--text-label);line-height:1.6}
+      .card-body{padding:22px}.compare-note{display:block}.compare-note a{display:inline-block;margin-top:10px}
+      .plan-top{padding:24px 20px}.plan-inside{padding:20px 16px}
+      .plan-cost{display:block}.plan-cost small{display:block}.plan-cost a{margin-left:0}
+      .route-label{align-items:flex-start}.route-label .icon{flex-shrink:0;margin-top:3px}
+      .bus-night{padding:16px}.bus-night .night-tag{white-space:normal}
+      .bus-night .night-tag br{display:block}
+      .day-card{padding:20px 16px}.day-events li{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 0}
+      .day-events time{font-weight:700}.day-heading h4{font-size:1.25rem}
+      .practical-grid{gap:20px}.plan-footnote{align-items:flex-start}
+      .budget-editor{padding:18px 16px}.budget-tabs{gap:4px}.budget-tabs button{font-size:var(--text-label);padding:10px 4px}
+      .budget-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .budget-table,.budget-table tbody{display:block;width:100%}
+      .budget-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;row-gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+      .budget-table td{display:block;border:0;padding:0;min-width:0}
+      .budget-table td:first-child{grid-column:1/-1;padding-right:0}
+      .budget-table label{font-size:var(--text-body)}.budget-table small{font-size:var(--text-support)}
+      .budget-table td:nth-child(2)::before,.budget-table td:last-child::before{display:block;font-size:var(--text-support);color:var(--muted);font-weight:400;line-height:1.5;margin-bottom:7px}
+      .budget-table td:nth-child(2)::before{content:"Rate (₹)"}
+      .budget-table tr[data-row="buffer"] td:nth-child(2)::before{content:"Buffer (%)"}
+      .budget-table td:last-child::before{content:"Per person"}
+      .budget-table td:last-child{font-size:1.25rem;line-height:1.8}
+      .budget-reset{flex-direction:column;gap:12px}.budget-reset p{max-width:none}
+      .summary-line{gap:16px;flex-wrap:wrap}.budget-summary{padding:24px}
+      .summary-actions .button{flex-basis:auto;width:100%}.summary-destination{font-size:1.75rem}
+      .source-box summary{display:block}.source-box summary>span{display:block;margin-top:10px}
+      .closing .button{font-size:1rem}.footer{gap:12px}
+    }
     @media screen and (prefers-reduced-motion:no-preference){.mobile-menu[open]{animation:drawer-in .22s ease-out}.mobile-menu[open]::backdrop{animation:backdrop-in .22s ease-out}@keyframes drawer-in{from{transform:translateX(100%)}to{transform:translateX(0)}}@keyframes backdrop-in{from{opacity:0}to{opacity:1}}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
     @media print{@page{size:A4;margin:13mm}html{scroll-behavior:auto}body{font-size:11px;background:white;color:#222}.container{max-width:none;padding:0}.topbar,.hero,.jump-nav,.nav-actions,.toast,.summary-actions,.budget-reset,.closing,.round-link,.download,.skip-link{display:none!important}.section,.comparison,.budget-section{padding-top:20px}.section-heading{margin-bottom:15px}h2{font-size:26px}.section-number{display:none}.compare-grid{gap:10px}.card-scene{height:100px}.card-body{padding:13px}.card-body h3{font-size:20px}.card-subtitle{min-height:0}.card-price strong{font-size:20px}.trip-card,.trip-plan,.budget-editor,.essential-card{box-shadow:none;background:white}.trip-card{break-inside:avoid}.time-note{background:#f6f3eb}.plan-top{padding:18px}.plan-inside{padding:18px}.trip-plan{break-before:page;margin-bottom:15px}.plan-top h3{font-size:28px}.days-grid{grid-template-columns:1fr 1fr;gap:10px}.day-card{padding:12px;break-inside:avoid}.day-events li{font-size:10px}.day-events p{font-size:10px}.practical-grid{gap:15px;grid-template-columns:repeat(3,1fr)}.practical:last-child{grid-column:auto}.practical{border:0;padding:0}.budget-layout{grid-template-columns:1.4fr 1fr;gap:15px}.budget-summary{position:static;background:#eff3e9;color:#243c31;padding:20px;border:1px solid #cad1c1;break-inside:avoid}.budget-summary :is(.eyebrow,.summary-label,.summary-under,.bar-legend,.summary-assumptions,.date-result){color:#455f46}.summary-line.group b{color:#244b3f}.grand-total{font-size:39px}.summary-divider{border-color:#bbb}.budget-section{break-before:page}.budget-editor{padding:14px}.budget-table th:nth-child(2){width:69px}.budget-table th:last-child{width:67px}.budget-table td{padding:8px 0}.budget-controls{gap:8px}.budget-tabs button[aria-pressed="true"]{color:#244b3f;background:#edf2e6;outline:1px solid #244b3f}.essentials-grid{grid-template-columns:repeat(3,1fr);gap:10px}.essential-card{padding:14px;break-inside:avoid}.essential-card:last-child{grid-column:auto}.source-content{columns:1}.card-price,.plan-top,.day-number,.pill,.flight-option{print-color-adjust:exact;-webkit-print-color-adjust:exact}.footer{padding-bottom:0}a{text-decoration:none}.source-content a{text-decoration:underline}}
