@@ -341,8 +341,8 @@
       .budget-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
       .plan-inside{padding:32px 36px 36px}.plan-top{padding:36px}
     }
-    @media screen and (min-width:1400px) and (min-height:1000px){
-      .budget-summary{position:sticky;top:100px;max-height:calc(100dvh - 124px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#809582 transparent}
+    @media screen and (min-width:1101px){
+      .budget-summary{position:sticky;align-self:start;top:100px;max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#809582 transparent}
     }
     @media screen and (min-width:700px) and (max-width:1099px){
       .compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -384,6 +384,24 @@
       .budget-summary .grand-total{font-size:clamp(44px,13vw,60px)}
       .essential-card{padding:24px 20px}.closing{padding-block:40px 28px}
     }
+    @media screen{
+      .app-select{position:relative;min-width:0}
+      .select-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:1rem;line-height:1.5;text-align:left}
+      .select-trigger:hover{border-color:var(--green)}
+      .select-trigger[aria-expanded="true"]{border-color:var(--green);box-shadow:0 0 0 3px var(--soft)}
+      .select-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .select-trigger>.icon{width:18px;height:18px;flex-shrink:0;color:var(--muted);transition:transform .18s}
+      .select-trigger[aria-expanded="true"]>.icon{transform:rotate(180deg)}
+      .app-select-menu{position:fixed;z-index:35;margin:0;padding:7px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);box-shadow:0 16px 44px #071b2633;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+      .select-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 12px;border:2px solid transparent;border-radius:8px;cursor:pointer;font-size:1rem;line-height:1.5}
+      .select-option+.select-option{margin-top:4px}
+      .select-option[aria-selected="true"]{background:var(--soft)}
+      .select-option.is-active{border-color:var(--green)}
+      .select-option-title{display:block;font-weight:600}
+      .select-option-description{display:block;margin-top:4px;font-size:var(--text-support);color:var(--muted);line-height:1.55}
+      .select-option>.icon{flex-shrink:0;width:19px;height:19px;color:var(--green);visibility:hidden}
+      .select-option[aria-selected="true"]>.icon{visibility:visible}
+    }
     @media screen and (prefers-reduced-motion:no-preference){.mobile-menu[open]{animation:drawer-in .22s ease-out}.mobile-menu[open]::backdrop{animation:backdrop-in .22s ease-out}@keyframes drawer-in{from{transform:translateX(100%)}to{transform:translateX(0)}}@keyframes backdrop-in{from{opacity:0}to{opacity:1}}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
     @media print{@page{size:A4;margin:13mm}html{scroll-behavior:auto}body{font-size:11px;background:white;color:#222}.container{max-width:none;padding:0}.topbar,.hero,.jump-nav,.nav-actions,.toast,.summary-actions,.budget-reset,.closing,.round-link,.download,.skip-link{display:none!important}.section,.comparison,.budget-section{padding-top:20px}.section-heading{margin-bottom:15px}h2{font-size:26px}.section-number{display:none}.compare-grid{gap:10px}.card-scene{height:100px}.card-body{padding:13px}.card-body h3{font-size:20px}.card-subtitle{min-height:0}.card-price strong{font-size:20px}.trip-card,.trip-plan,.budget-editor,.essential-card{box-shadow:none;background:white}.trip-card{break-inside:avoid}.time-note{background:#f6f3eb}.plan-top{padding:18px}.plan-inside{padding:18px}.trip-plan{break-before:page;margin-bottom:15px}.plan-top h3{font-size:28px}.days-grid{grid-template-columns:1fr 1fr;gap:10px}.day-card{padding:12px;break-inside:avoid}.day-events li{font-size:10px}.day-events p{font-size:10px}.practical-grid{gap:15px;grid-template-columns:repeat(3,1fr)}.practical:last-child{grid-column:auto}.practical{border:0;padding:0}.budget-layout{grid-template-columns:1.4fr 1fr;gap:15px}.budget-summary{position:static;background:#eff3e9;color:#243c31;padding:20px;border:1px solid #cad1c1;break-inside:avoid}.budget-summary :is(.eyebrow,.summary-label,.summary-under,.bar-legend,.summary-assumptions,.date-result){color:#455f46}.summary-line.group b{color:#244b3f}.grand-total{font-size:39px}.summary-divider{border-color:#bbb}.budget-section{break-before:page}.budget-editor{padding:14px}.budget-table th:nth-child(2){width:69px}.budget-table th:last-child{width:67px}.budget-table td{padding:8px 0}.budget-controls{gap:8px}.budget-tabs button[aria-pressed="true"]{color:#244b3f;background:#edf2e6;outline:1px solid #244b3f}.essentials-grid{grid-template-columns:repeat(3,1fr);gap:10px}.essential-card{padding:14px;break-inside:avoid}.essential-card:last-child{grid-column:auto}.source-content{columns:1}.card-price,.plan-top,.day-number,.pill,.flight-option{print-color-adjust:exact;-webkit-print-color-adjust:exact}.footer{padding-bottom:0}a{text-decoration:none}.source-content a{text-decoration:underline}}
@@ -411,6 +429,8 @@
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.3A8.5 8.5 0 0 1 10.7 3.5a8.5 8.5 0 1 0 9.8 9.8Z"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
       <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c8ddd1"/><stop offset="1" stop-color="#f4e9c9"/></linearGradient>
       <linearGradient id="lake-sky" x2="0" y2="1"><stop stop-color="#cddfe1"/><stop offset="1" stop-color="#f4edd5"/></linearGradient>
       <linearGradient id="temple-sky" x2="0" y2="1"><stop stop-color="#e9d3b8"/><stop offset="1" stop-color="#faebce"/></linearGradient>
@@ -710,10 +730,117 @@
       ['guide','Triund guide allowance',''],['entry','Entries & listed activities','Per person · whole trip'],
       ['extra','Personal extras','Per person · whole trip'],['flight','Optional tandem flight','Per person · one flight'],['buffer','Contingency fund','Percent of the complete subtotal']
     ];
+
+    // Select-only comboboxes: the original selects remain the budget's value source.
+    const customSelects=new Map();
+    let openSelect=null;
+    const selectDescriptions={
+      'stay-style':{budget:'Dorm beds or a simple guesthouse',private:'A private room shared by two'},
+      'bus-style':{ordinary:'The lower-cost bus option',volvo:'Air-conditioned intercity buses'}
+    };
+    function closeSelect(restoreFocus=false){
+      if(!openSelect)return;
+      const picker=openSelect;openSelect=null;
+      picker.menu.hidden=true;picker.trigger.setAttribute('aria-expanded','false');
+      picker.trigger.removeAttribute('aria-activedescendant');
+      picker.options.forEach(option=>option.classList.remove('is-active'));
+      if(restoreFocus)picker.trigger.focus({preventScroll:true});
+    }
+    function syncCustomSelects(){
+      customSelects.forEach(picker=>{
+        const selected=picker.native.selectedIndex;
+        picker.value.textContent=picker.native.options[selected]?.textContent||'';
+        picker.trigger.title=picker.value.textContent;
+        picker.options.forEach((option,i)=>option.setAttribute('aria-selected',String(i===selected)));
+      });
+    }
+    function setActiveOption(picker,index){
+      picker.active=Math.max(0,Math.min(picker.options.length-1,index));
+      picker.options.forEach((option,i)=>option.classList.toggle('is-active',i===picker.active));
+      const option=picker.options[picker.active];
+      picker.trigger.setAttribute('aria-activedescendant',option.id);
+      const top=option.offsetTop,bottom=top+option.offsetHeight;
+      if(top<picker.menu.scrollTop)picker.menu.scrollTop=top;
+      else if(bottom>picker.menu.scrollTop+picker.menu.clientHeight)picker.menu.scrollTop=bottom-picker.menu.clientHeight;
+    }
+    function showSelect(picker,index=picker.native.selectedIndex){
+      closeSelect();openSelect=picker;picker.menu.hidden=false;picker.search='';
+      picker.trigger.setAttribute('aria-expanded','true');picker.trigger.focus({preventScroll:true});
+      const rect=picker.trigger.getBoundingClientRect(),width=Math.min(Math.max(rect.width,330),innerWidth-32);
+      picker.anchor={top:rect.top,left:rect.left};
+      picker.menu.style.width=width+'px';picker.menu.style.maxHeight='none';
+      const below=innerHeight-rect.bottom-12,above=rect.top-12;
+      const upwards=picker.menu.scrollHeight>below&&above>below;
+      picker.menu.style.maxHeight=Math.max(48,Math.min(upwards?above:below,innerHeight-24))+'px';
+      const height=picker.menu.getBoundingClientRect().height;
+      picker.menu.style.left=Math.max(16,Math.min(rect.left,innerWidth-width-16))+'px';
+      picker.menu.style.top=Math.max(12,Math.min(upwards?rect.top-height-8:rect.bottom+8,innerHeight-height-12))+'px';
+      setActiveOption(picker,index);
+    }
+    function chooseOption(picker,index){
+      const value=picker.native.options[index].value;
+      closeSelect(true);
+      if(picker.native.value!==value){picker.native.value=value;picker.native.dispatchEvent(new Event('change',{bubbles:true}));}
+      else syncCustomSelects();
+    }
+    function initCustomSelects(){
+      for(const id of Object.keys(selectDescriptions)){
+        const native=$(id),label=$(id+'-label')||document.querySelector(`label[for="${id}"]`);
+        // Saved HTML can already contain generated controls; recreate them once.
+        document.querySelector(`[data-select-for="${id}"]`)?.remove();
+        label.id=id+'-label';label.htmlFor=id+'-trigger';native.hidden=true;
+        const root=document.createElement('div');root.className='app-select';root.dataset.selectFor=id;
+        root.innerHTML=`<button type="button" class="select-trigger" id="${id}-trigger" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="${id}-listbox" aria-labelledby="${id}-label ${id}-value"><span class="select-value" id="${id}-value"></span>${icon('chevron')}</button><div class="app-select-menu" id="${id}-listbox" role="listbox" aria-labelledby="${id}-label" hidden></div>`;
+        native.before(root);
+        const picker={native,root,trigger:root.querySelector('.select-trigger'),value:root.querySelector('.select-value'),menu:root.querySelector('.app-select-menu'),options:[],active:0,search:'',typedAt:0};
+        [...native.options].forEach((nativeOption,i)=>{
+          const option=document.createElement('div');option.className='select-option';option.id=id+'-option-'+i;
+          option.setAttribute('role','option');option.setAttribute('aria-selected','false');
+          option.setAttribute('aria-labelledby',option.id+'-title');option.setAttribute('aria-describedby',option.id+'-description');
+          option.innerHTML=`<span><span class="select-option-title" id="${option.id}-title"></span><span class="select-option-description" id="${option.id}-description"></span></span>${icon('check')}`;
+          option.querySelector('.select-option-title').textContent=nativeOption.textContent;
+          option.querySelector('.select-option-description').textContent=selectDescriptions[id][nativeOption.value];
+          option.addEventListener('pointermove',()=>{if(openSelect===picker&&picker.active!==i)setActiveOption(picker,i);});
+          option.addEventListener('pointerdown',event=>event.preventDefault());
+          option.addEventListener('click',()=>chooseOption(picker,i));
+          picker.menu.appendChild(option);picker.options.push(option);
+        });
+        picker.trigger.addEventListener('click',()=>openSelect===picker?closeSelect():showSelect(picker));
+        picker.trigger.addEventListener('keydown',event=>{
+          const key=event.key,isOpen=openSelect===picker;
+          if(key==='Tab'){closeSelect();return;}
+          if(key==='Escape'&&isOpen){event.preventDefault();closeSelect(true);return;}
+          if(['Enter',' ','ArrowDown','ArrowUp','Home','End'].includes(key)){
+            event.preventDefault();
+            if(!isOpen){showSelect(picker,key==='Home'?0:key==='End'?picker.options.length-1:picker.native.selectedIndex);return;}
+            if(key==='Enter'||key===' '){chooseOption(picker,picker.active);return;}
+            setActiveOption(picker,key==='Home'?0:key==='End'?picker.options.length-1:picker.active+(key==='ArrowDown'?1:-1));
+          }else if(key.length===1&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
+            event.preventDefault();if(!isOpen)showSelect(picker);
+            const now=Date.now();picker.search=(now-picker.typedAt<700?picker.search:'')+key.toLowerCase();picker.typedAt=now;
+            let index=[...native.options].findIndex(option=>option.textContent.toLowerCase().startsWith(picker.search));
+            if(index<0){picker.search=key.toLowerCase();index=[...native.options].findIndex(option=>option.textContent.toLowerCase().startsWith(picker.search));}
+            if(index>=0)setActiveOption(picker,index);
+          }
+        });
+        native.addEventListener('change',syncCustomSelects);customSelects.set(id,picker);
+      }
+      syncCustomSelects();
+    }
+    document.addEventListener('pointerdown',event=>{if(openSelect&&!openSelect.root.contains(event.target))closeSelect();});
+    document.addEventListener('focusin',event=>{if(openSelect&&!openSelect.root.contains(event.target))closeSelect();});
+    document.addEventListener('scroll',event=>{
+      if(!openSelect||openSelect.menu.contains(event.target))return;
+      const rect=openSelect.trigger.getBoundingClientRect();
+      if(Math.abs(rect.top-openSelect.anchor.top)>1||Math.abs(rect.left-openSelect.anchor.left)>1)closeSelect();
+    },true);
+    window.addEventListener('resize',()=>closeSelect());
+
     function renderBudget(){
       const id=state.trip,p=state.plans[id];
       document.querySelectorAll('[data-budget-trip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.budgetTrip===id)));
       $('group-size').value=state.group;$('stay-style').value=p.stayStyle;$('bus-style').value=p.busStyle;$('trip-date').value=state.date;
+      syncCustomSelects();
       $('flight-option').hidden=id!=='himachal';$('include-flight').checked=p.flight;
       $('budget-rows').innerHTML=rateFields.map(([key,label,desc])=>`<tr data-row="${key}" ${key==='guide'&&id!=='himachal'||key==='flight'&&!p.flight?'hidden':''}><td><label for="rate-${key}" id="label-${key}">${label}</label><small id="desc-${key}">${desc}</small></td><td><div class="rate"><input id="rate-${key}" data-rate="${key}" type="number" min="0" max="${key==='buffer'?50:100000}" step="any" value="${p.rates[key]}" inputmode="decimal" aria-describedby="desc-${key}">${key==='buffer'?'<span>%</span>':''}</div></td><td id="share-${key}"></td></tr>`).join('');
       updateTotals();
@@ -786,13 +913,13 @@
       if(copied)notify('Trip and current budget copied. Send it to the group!');else{downloadBlob(new Blob([text],{type:'text/plain;charset=utf-8'}),`backpack-${state.trip}-plan.txt`);notify('Clipboard unavailable. Your trip downloaded as a text file.');}
     });
     document.querySelectorAll('[data-download]').forEach(button=>button.addEventListener('click',()=>{
-      closeMenu();
+      closeMenu();closeSelect();
       const copy=document.documentElement.cloneNode(true);copy.querySelector('#toast').hidden=true;
       downloadBlob(new Blob(['<!DOCTYPE html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),'index.html');notify('Standalone HTML saved. Budget edits stay in this browser; use Copy trip to share them.');
     }));
     document.querySelectorAll('[data-print]').forEach(button=>button.addEventListener('click',()=>{closeMenu();window.print();}));
     let closedForPrint=[];
-    window.addEventListener('beforeprint',()=>{closeMenu();closedForPrint=[...document.querySelectorAll('details:not([open])')];closedForPrint.forEach(el=>el.open=true);});
+    window.addEventListener('beforeprint',()=>{closeMenu();closeSelect();closedForPrint=[...document.querySelectorAll('details:not([open])')];closedForPrint.forEach(el=>el.open=true);});
     window.addEventListener('afterprint',()=>{closedForPrint.forEach(el=>el.open=false);closedForPrint=[];});
 
     const themeKey='backpack-club-theme',systemTheme=matchMedia('(prefers-color-scheme: dark)');
@@ -822,6 +949,7 @@
     function resetMenuState(){document.documentElement.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false');}
     function closeMenu(){if(mobileMenu.open)mobileMenu.close();resetMenuState();}
     menuToggle.addEventListener('click',()=>{
+      closeSelect();
       if(mobileMenu.open){closeMenu();return;}
       mobileMenu.showModal();document.documentElement.classList.add('menu-open');menuToggle.setAttribute('aria-expanded','true');
     });
@@ -850,7 +978,7 @@
     mobileViewport.addEventListener('change',event=>{if(!event.matches)closeMenu();});
     window.addEventListener('pagehide',closeMenu);
 
-    renderTrips();renderBudget();renderPacking();
+    initCustomSelects();renderTrips();renderBudget();renderPacking();
     // Restore deep links after the data-driven sections have been added.
     if(location.hash){let anchor=location.hash.slice(1);try{anchor=decodeURIComponent(anchor);}catch{}const target=$(anchor);if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant'}));}
   </script>
